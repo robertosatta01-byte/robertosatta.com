@@ -32,13 +32,20 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Inter Tight",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 .hand{font-family:Caveat,cursive;font-weight:500}
-.top{position:fixed;inset:0 0 auto 0;z-index:30;display:flex;justify-content:space-between;align-items:center;padding:22px max(3.5vw,18px);pointer-events:none;mix-blend-mode:difference;color:#fff}
-.top a{pointer-events:auto;text-decoration:none}
+.top{position:fixed;inset:0 0 auto 0;z-index:30;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px max(3.5vw,16px);color:var(--ink);transition:transform .4s cubic-bezier(.2,.8,.2,1),background .3s,color .3s}
+.top.sc{background:rgba(27,25,23,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:#efe8dc}
+.top.hide{transform:translateY(-110%)}
+.top a{text-decoration:none}
+.tr{display:flex;align-items:center;gap:6px}
+.pfl{display:none;font-weight:500;font-size:15px;padding:10px 12px;border-radius:40px;min-height:44px;align-items:center}
+@media(max-width:980px){.pfl{display:inline-flex}}
+.cta .s{display:none}
+@media(max-width:430px){.cta .l{display:none}.cta .s{display:inline}.logo{font-size:16px}}
 .logo{font-weight:600;font-size:17px;letter-spacing:-.01em}
 .tnav{display:flex;gap:2px;pointer-events:auto}.tnav a{text-decoration:none;font-size:15px;padding:10px 12px;border-radius:30px;min-height:44px;display:inline-flex;align-items:center;transition:background .25s}.tnav a:hover{background:rgba(255,255,255,.14)}
 @media(max-width:980px){.tnav{display:none}}
-.cta{font-weight:500;font-size:15px;border:1px solid rgba(255,255,255,.5);padding:11px 18px;border-radius:40px;transition:background .3s,color .3s}
-.cta:hover,.cta:focus-visible{background:#fff;color:#000;outline:none}
+.cta{font-weight:500;font-size:15px;border:1px solid currentColor;display:inline-flex;align-items:center;min-height:44px;padding:11px 18px;border-radius:40px;transition:background .3s,color .3s}
+.cta:hover,.cta:focus-visible{background:var(--ink);color:var(--bg);outline:none}.top.sc .cta:hover,.top.sc .cta:focus-visible{background:#efe8dc;color:#1b1917}
 
 #film{height:1500vh;position:relative}
 #stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#d9e1e0}
@@ -146,9 +153,37 @@ a{color:inherit}
 .card:hover .im{transform:scale(1.04)}
 .card .cp{position:absolute;left:0;right:0;bottom:0;padding:40px 16px 14px;font-size:15px;font-weight:500;background:linear-gradient(transparent,rgba(0,0,0,.55))}
 .note{padding:0 max(5vw,20px);color:#7a7368;font-size:14px;margin:0}
+.pbtn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 26px;border-radius:40px;background:#efe8dc;color:#1b1917;font-weight:500;font-size:16px;text-decoration:none;transition:background .3s}
+.pbtn:hover,.pbtn:focus-visible{background:#e2c255;outline:none}
+.note{display:flex;align-items:center;gap:20px;flex-wrap:wrap}.note .sw{display:none;color:#a59d90;font-size:14px}
+.endc{flex:none;height:min(52vh,500px);aspect-ratio:2/3;border-radius:4px;border:1px solid rgba(239,232,220,.3);display:flex;flex-direction:column;justify-content:flex-end;gap:8px;padding:22px;color:#efe8dc;text-decoration:none;align-self:flex-end;transition:background .3s}
+#track::after{content:"";flex:none;width:max(5vw,20px)}
+.endc b{font-size:28px;font-weight:500;letter-spacing:-.03em;line-height:1.05}.endc span{color:#a59d90;font-size:15px}.endc i{font-style:normal;font-size:30px;color:#e2c255}
+.endc:hover,.endc:focus-visible{background:rgba(239,232,220,.08);outline:none}
+@media(max-width:760px){
+#port{height:auto}
+#portIn{position:static;height:auto;padding:84px 0 60px;gap:24px}
+#track{transform:none!important;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 20px 6px;scroll-padding:0 20px;scrollbar-width:none;align-items:flex-end;-webkit-overflow-scrolling:touch}
+#track::-webkit-scrollbar{display:none}
+.card,.endc{height:auto;width:66vw;scroll-snap-align:start}
+.endc{aspect-ratio:2/3}
+.note .sw{display:inline}
+}
 .mq{background:var(--olive);color:#efe8dc;padding:clamp(60px,8vw,110px) 0;overflow:hidden}
-.mq p{padding:0 max(5vw,20px);margin:0 0 26px;opacity:.75}
-.mqT{display:flex;gap:4vw;width:max-content;animation:mq 40s linear infinite;align-items:center}
+.mq h2{padding:0 max(5vw,20px);margin:0 0 14px;font-size:clamp(40px,5.6vw,88px);line-height:.98;letter-spacing:-.045em;font-weight:500}
+.mq .mqL{padding:0 max(5vw,20px);margin:0 0 clamp(34px,5vw,60px);max-width:52ch;opacity:.8;font-size:18px}
+.tb{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:clamp(28px,4vw,48px) clamp(24px,3vw,44px);padding:clamp(44px,6vw,80px) max(5vw,20px) 0}
+.tb.cut{max-height:330px;overflow:hidden;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
+.tbm{padding:26px max(5vw,20px) 0;margin:0}
+.tbb{font:inherit;font-weight:500;font-size:16px;min-height:52px;padding:0 26px;border-radius:40px;border:1px solid #efe8dc;background:transparent;color:#efe8dc;cursor:pointer;display:inline-flex;align-items:center;gap:10px;transition:background .3s,color .3s}
+.tbb:hover,.tbb:focus-visible{background:#efe8dc;color:#4d5a3c;outline:none}
+.tbb i{font-style:normal;transition:transform .3s}.tbb[aria-expanded="true"] i{transform:rotate(180deg)}
+@media(max-width:760px){.tb.cut{max-height:420px}}
+.tb h3{margin:0 0 14px;padding-top:12px;border-top:1px solid rgba(239,232,220,.35);font-size:14px;font-weight:500;color:#e2c255;letter-spacing:.01em}
+.tb ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+@media(max-width:760px){.tb{gap:30px}.tb ul{grid-template-columns:1fr 1fr;gap:14px 16px}.tb b{font-size:17px}.tb span{font-size:13px}}
+.tb li{display:grid;gap:1px;align-content:start}.tb b{font-weight:500;font-size:19px;letter-spacing:-.015em}.tb span{font-size:14px;opacity:.7}
+.mqT{display:flex;gap:4vw;width:max-content;animation:mq 160s linear infinite;align-items:center}
 .mqT span{font-size:clamp(44px,6.6vw,104px);font-weight:500;letter-spacing:-.045em;white-space:nowrap}
 .mqT i{width:12px;height:12px;border-radius:50%;background:#e2c255;flex:none}
 @keyframes mq{to{transform:translateX(-50%)}}
@@ -191,13 +226,13 @@ footer{border-top:1px solid var(--line);padding:26px max(5vw,20px);display:flex;
 }
 @media(prefers-reduced-motion:reduce){.sway,.drift,.steam,.swing,.mqT,.grain{animation:none}.w>span,.row{transition:none}}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Che tipo di foto fai per ristoranti e hotel?", "acceptedAnswer": {"@type": "Answer", "text": "Non solo piatti: ambienti, ritratti di chef e staff, reportage durante il servizio, food e drink. Un unico racconto del locale."}}, {"@type": "Question", "name": "Quanto dura uno shooting?", "acceptedAnswer": {"@type": "Answer", "text": "Di solito una sessione dura due-tre ore. Per hotel o locali con più ambienti si organizzano più sessioni."}}, {"@type": "Question", "name": "Lavori solo a Cagliari e in Sardegna?", "acceptedAnswer": {"@type": "Answer", "text": "La base è Cagliari, ma lavoro in tutta Italia e all'estero: tra i progetti recenti ci sono Londra e Copenaghen."}}, {"@type": "Question", "name": "Scatti in luce naturale o artificiale?", "acceptedAnswer": {"@type": "Answer", "text": "Entrambe. Luce naturale quando il locale la offre, luce controllata e toni scuri quando l'identità lo chiede."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Che tipo di foto fai per ristoranti e hotel?", "acceptedAnswer": {"@type": "Answer", "text": "Non solo piatti: ambienti, ritratti di chef e staff, reportage durante il servizio, food e drink. Insieme raccontano il locale."}}, {"@type": "Question", "name": "Quanto dura uno shooting?", "acceptedAnswer": {"@type": "Answer", "text": "Di solito due o tre ore. Per hotel o locali con più ambienti si organizzano più sessioni."}}, {"@type": "Question", "name": "Lavori solo a Cagliari e in Sardegna?", "acceptedAnswer": {"@type": "Answer", "text": "La base è Cagliari, ma lavoro in tutta Italia e all'estero: Londra, Berlino, Copenaghen."}}, {"@type": "Question", "name": "Scatti in luce naturale o artificiale?", "acceptedAnswer": {"@type": "Answer", "text": "Entrambe. Luce naturale quando il locale la offre; luce controllata e toni scuri quando la sua identità lo chiede."}}]}</script>
 </head>
 <body>
-<header class="top">
+<header class="top" id="topbar">
   <a class="logo" href="#top">Roberto Satta</a>
   <nav class="tnav" aria-label="Principale"><a href="portfolio/">Portfolio</a><a href="fotografo-ristoranti/">Ristoranti</a><a href="fotografo-hotel/">Hotel</a><a href="fotografo-cocktail-bar/">Cocktail bar</a><a href="chi-sono/">Chi sono</a><a href="en/" hreflang="en" lang="en" title="English" style="font-weight:600">EN</a></nav>
-  <a class="cta" href="contatti/">Lavoriamo insieme</a>
+  <div class="tr"><a class="pfl" href="portfolio/">Portfolio</a><a class="cta" href="contatti/"><span class="l">Lavoriamo insieme</span><span class="s">Contatti</span></a></div>
 </header>
 
 <main id="top">
@@ -399,7 +434,7 @@ footer{border-top:1px solid var(--line);padding:26px max(5vw,20px);display:flex;
 
 <div class="ov cap hero" data-a="-1" data-b=".055">
   <h1><span class="sp">Roberto <span class="s2">Satta</span></span><span class="vh"> — fotografo per ristoranti, hotel e cocktail bar a Cagliari, in Sardegna</span></h1>
-  <p class="t sp">Fotografo per ristoranti, hotel e cocktail bar. Dieci anni a raccontare l'ospitalità: spazi, persone, servizio, piatti e drink.</p>
+  <p class="t sp">Fotografia per ristoranti, hotel e cocktail bar. Racconto l'identità di ogni locale attraverso i suoi spazi, le persone, il servizio, i piatti e i drink.</p>
 </div>
 <div id="vf0" aria-hidden="true"><b></b><b></b><b></b><b></b><div class="ro0"><span><i class="rec"></i>AF-C</span><span>f/4</span><span>1/250</span><span>ISO 100</span><span id="frm">1/36</span></div></div>
 <div id="af" aria-hidden="true"></div>
@@ -408,33 +443,33 @@ footer{border-top:1px solid var(--line);padding:26px max(5vw,20px);display:flex;
 
 <div class="ov cap" data-a=".135" data-b=".245">
   <p class="k"><i></i>Ambienti</p>
-  <h2 class="sp">Fai venire voglia di entrare.</h2>
-  <p class="t sp">Sale, camere, terrazze. Fotografo gli spazi con la loro luce vera, così online sono belli come dal vivo.</p>
+  <h2 class="sp">Lo spazio, con la sua luce.</h2>
+  <p class="t sp">Sale, camere, terrazze, fotografate con la luce che hanno davvero. Chi le scopre online le ritrova identiche quando entra.</p>
 </div>
 <div class="ov cap" data-a=".285" data-b=".385">
   <p class="k"><i></i>Ritratti</p>
-  <h2 class="sp">Dietro ogni piatto c'è una faccia.</h2>
-  <p class="t sp">Chef, bartender, staff, proprietari. Ritratti che raccontano chi fa il locale, non solo cosa serve.</p>
+  <h2 class="sp">Dietro ogni piatto, una persona.</h2>
+  <p class="t sp">Chef, bartender, staff, proprietari. Ritratti di chi dà vita al locale, non solo di ciò che serve.</p>
 </div>
 <div class="ov cap" data-a=".425" data-b=".545">
   <p class="k"><i></i>Reportage</p>
-  <h2 class="sp">Nessuno in posa. Tutto vero.</h2>
-  <p class="t sp">Entro nel servizio senza fermarlo: cucina, sala, passe. Il ritmo che i clienti sentono ma non vedono.</p>
+  <h2 class="sp">Il servizio, così com'è.</h2>
+  <p class="t sp">Lavoro durante il servizio, senza mai fermarlo: cucina, sala, passe. Il ritmo che gli ospiti percepiscono ma non vedono.</p>
 </div>
 <div class="ov cap" data-a=".585" data-b=".685">
   <p class="k"><i></i>Food</p>
-  <h2 class="sp">Il primo morso è con gli occhi.</h2>
-  <p class="t sp">Composizioni essenziali, luce naturale o buio controllato. Ogni piatto con il carattere della tua cucina.</p>
+  <h2 class="sp">Il primo assaggio è con gli occhi.</h2>
+  <p class="t sp">Composizioni essenziali, in luce naturale o in un buio controllato. Ogni piatto con il carattere della sua cucina.</p>
 </div>
 <div class="ov cap dark" data-a=".725" data-b=".835">
   <p class="k"><i></i>Drink &amp; bar</p>
-  <h2 class="sp">Il drink si beve. La foto resta.</h2>
-  <p class="t sp">Cocktail, bancone e chi ci sta dietro, con il ritmo del tuo bar dal primo giro all'ultimo.</p>
+  <h2 class="sp">Il drink finisce. L'immagine resta.</h2>
+  <p class="t sp">Cocktail, bancone e chi ci lavora dietro: il ritmo del bar, dal primo giro all'ultimo.</p>
 </div>
 <div class="ov cap dark low" data-a=".875" data-b=".95">
   <p class="k"><i></i>Lo scatto</p>
   <h2 class="sp">Ora sì.</h2>
-  <p class="t sp">Dieci anni per imparare a riconoscere il momento giusto. Poi basta uno scatto.</p>
+  <p class="t sp">Anni per imparare ad aspettare il momento giusto. Poi basta uno scatto.</p>
 </div>
 
 <div id="vf"><b></b><b></b><b></b><b></b><div class="fp" id="fp"></div><div class="ro"><span>f/2.8</span><span>1/125</span><span>ISO 200</span></div></div>
@@ -444,31 +479,31 @@ footer{border-top:1px solid var(--line);padding:26px max(5vw,20px);display:flex;
 </section>
 
 <section class="why" id="perche">
-  <h2>Le belle foto <span>non bastano.</span></h2>
-  <p class="lead">Ti servono immagini che riempiono tavoli, camere e calici. Ecco cosa risolvo.</p>
+  <h2>Belle foto <span>non bastano.</span></h2>
+  <p class="lead">Servono immagini che ti somiglino davvero: per farti scegliere, o semplicemente per mostrare chi sei. Ecco come lavoro.</p>
   <div class="prob" id="prob"></div>
-  <div class="cred"><div><b>Shortlist</b><span>World Food Photography Awards 2025 · World of Drinks</span></div><div><b>Shortlist</b><span>World Food Photography Awards 2026 · Wine Photographer of the Year, Produce</span></div><div><b>Da Cagliari</b><span>a Londra, Copenaghen e ritorno</span></div></div>
+  <div class="cred"><div><b>Shortlist</b><span>World Food Photography Awards 2025 · World of Drinks</span></div><div><b>Shortlist</b><span>World Food Photography Awards 2026 · Wine Photographer of the Year, Produce</span></div><div><b>Base a Cagliari</b><span>progetti a Londra, Berlino e Copenaghen</span></div></div>
 </section>
 
 <section class="faq" id="domande">
   <h2>Domande <span>frequenti</span></h2>
-  <details><summary>Che tipo di foto fai per ristoranti e hotel?</summary><p>Non solo piatti: ambienti, ritratti di chef e staff, reportage durante il servizio, food e drink. Un unico racconto del locale.</p></details><details><summary>Quanto dura uno shooting?</summary><p>Di solito una sessione dura due-tre ore. Per hotel o locali con più ambienti si organizzano più sessioni.</p></details><details><summary>Lavori solo a Cagliari e in Sardegna?</summary><p>La base è Cagliari, ma lavoro in tutta Italia e all&#x27;estero: tra i progetti recenti ci sono Londra e Copenaghen.</p></details><details><summary>Scatti in luce naturale o artificiale?</summary><p>Entrambe. Luce naturale quando il locale la offre, luce controllata e toni scuri quando l&#x27;identità lo chiede.</p></details>
+  <details><summary>Che tipo di foto fai per ristoranti e hotel?</summary><p>Non solo piatti: ambienti, ritratti di chef e staff, reportage durante il servizio, food e drink. Insieme raccontano il locale.</p></details><details><summary>Quanto dura uno shooting?</summary><p>Di solito due o tre ore. Per hotel o locali con più ambienti si organizzano più sessioni.</p></details><details><summary>Lavori solo a Cagliari e in Sardegna?</summary><p>La base è Cagliari, ma lavoro in tutta Italia e all&#x27;estero: Londra, Berlino, Copenaghen.</p></details><details><summary>Scatti in luce naturale o artificiale?</summary><p>Entrambe. Luce naturale quando il locale la offre; luce controllata e toni scuri quando la sua identità lo chiede.</p></details>
 </section>
 
 <section id="port" aria-label="Portfolio">
   <div id="portIn">
     <div class="ph"><h2>Portfolio</h2><p>Ogni locale ha la sua identità. Per questo ogni lavoro parte da zero.</p></div>
     <div id="track"></div>
-    <p class="note"><a href="portfolio/" style="color:#efe8dc">Tutto il portfolio →</a></p>
+    <p class="note"><a class="pbtn" href="portfolio/">Guarda tutto il portfolio <span aria-hidden="true">→</span></a><span class="sw" aria-hidden="true">Scorri a destra →</span></p>
   </div>
 </section>
 
-<section class="mq" aria-label="Collaborazioni"><p>Collaborazioni selezionate</p><div class="mqT" id="mqT"></div></section>
+<section class="mq" id="clienti" aria-labelledby="tb-t"><h2 id="tb-t">Hanno scelto il mio lavoro</h2><p class="mqL">Ristoranti stellati, hotel di lusso, cocktail bar, brand e giornali, tra Regno Unito, Danimarca, Germania, Spagna e Italia.</p><div class="mqT" id="mqT" aria-hidden="true"></div><div class="tb" id="tbL"><div><h3>Londra</h3><ul><li><b>The Connaught</b><span>Hotel e Connaught Bar</span></li><li><b>Twice Shy</b><span>Cocktail bar</span></li><li><b>Evening Standard</b><span>Quotidiano</span></li><li><b>Belgravia Magazine</b><span>Magazine</span></li><li><b>National Geographic Traveller</b><span>Food Festival</span></li><li><b>The Jones Family</b><span>Food e brand storytelling</span></li></ul></div><div><h3>Copenaghen</h3><ul><li><b>Giulia Caffiero</b><span>I suoi succhi per il Geranium</span></li><li><b>GH Juices</b><span>Tailor-made juices</span></li><li><b>Slurp</b><span>Ristorante</span></li></ul></div><div><h3>Berlino</h3><ul><li><b>Soho House</b><span>Hospitality</span></li><li><b>Cecconi&#x27;s</b><span>Ristorante</span></li><li><b>Reingold Bar</b><span>Cocktail bar</span></li></ul></div><div><h3>Palma de Mallorca</h3><ul><li><b>Más Amor</b><span>Cocktail bar</span></li><li><b>Straight Up Bartenders</b></li></ul></div><div><h3>Sardegna</h3><ul><li><b>Krug × Fuoco Sacro</b><span>Ristorante 1 stella Michelin</span></li><li><b>Fuoco Sacro</b><span>Libro ufficiale · Enrico Bartolini Collection</span></li><li><b>Le Dune Piscinas</b><span>Hotel 5 stelle lusso</span></li><li><b>Cala Sinzias Resort</b><span>Resort 4 stelle</span></li><li><b>Kerku</b><span>Chef privato</span></li><li><b>Sensus</b><span>Cocktail bar · Cagliari</span></li><li><b>Gemini American Bar</b><span>Cocktail bar · Cagliari</span></li><li><b>Matilde Cocktail Bar</b><span>Cagliari</span></li><li><b>Kobuta</b><span>Ristorante · Cagliari</span></li><li><b>Chiaroscuro</b><span>Ristorante · Cagliari</span></li><li><b>Intrigu</b><span>Pizzeria · Sinnai</span></li><li><b>Spirits Boutique</b><span>Olbia</span></li><li><b>Maiori</b><span>Cagliari</span></li><li><b>Essentzia</b><span>Cagliari</span></li><li><b>Teglia Forno Urbano</b><span>Iglesias</span></li><li><b>Il Forno delle Meraviglie</b><span>Sestu</span></li><li><b>Sardinia Cocktail Week</b><span>Evento · cofondatore</span></li></ul></div></div><p class="tbm"><button type="button" class="tbb" aria-expanded="false" aria-controls="tbL"><span>Scopri tutti i clienti</span> <i aria-hidden="true">↓</i></button></p></section>
 
 <section class="ct" id="contatti">
   <h2>Lavoriamo <span>insieme.</span></h2>
   <div class="cg">
-    <p class="lead">Raccontami il tuo locale e cosa ti serve. Ti rispondo con un'idea, non con un listino. Da Cagliari, per progetti in tutta Italia e all'estero.</p>
+    <p class="lead">Raccontami il tuo locale e di cosa hai bisogno: ti rispondo con un'idea concreta, non con un listino. Base a Cagliari, progetti in Italia e all'estero.</p>
     <form id="form" novalidate>
       <label for="f-n">Nome *<input id="f-n" name="nome" autocomplete="name" required></label>
       <label for="f-e">Email *<input id="f-e" name="email" type="email" autocomplete="email" required></label>
@@ -547,10 +582,10 @@ $$('.sp').forEach(el=>{let i=0;const walk=n=>[...n.childNodes].forEach(c=>{
 
 /* ---------- why me ---------- */
 const PROB=[
- ['Dal vivo è tutta un\'altra cosa.','Allora deve esserlo anche online. Ogni lavoro parte dall\'identità del tuo locale, mai da un modello già usato per altri.'],
- ['Non posso fermare il servizio.','Non serve. Sessioni da due-tre ore, costruite intorno ai tuoi orari. Il reportage si fa mentre il locale vive.'],
- ['Mi servono foto per tutto.','Sito, social, menu, stampa: un solo progetto che copre spazi, persone, piatti e drink, con lo stesso linguaggio ovunque.'],
- ['I fotografi non capiscono un locale.','Io ci ho lavorato dieci anni, in sala e in caffetteria, tra Stati Uniti, Berlino e Londra. So quando entrare in sala e quando restare fuori.']
+ ['Dal vivo è un\'altra cosa.','Allora deve esserlo anche online. Ogni progetto parte dall\'identità del tuo locale, mai da uno schema già usato altrove.'],
+ ['Non posso fermare il servizio.','Non serve. Le sessioni durano due o tre ore e seguono i tuoi orari; il reportage si fa mentre il locale lavora.'],
+ ['Mi servono foto per tutto.','Sito, social, menu, stampa: un unico progetto per spazi, persone, piatti e drink, con lo stesso linguaggio ovunque.'],
+ ['I fotografi non capiscono un locale.','Io ci ho lavorato dieci anni, in sala e in caffetteria, tra Stati Uniti, Berlino e Londra. So quando avvicinarmi e quando farmi da parte.']
 ];
 $('#prob').innerHTML=PROB.map(([q,a])=>`<div class="row"><h3>${q}</h3><p>${a}</p></div>`).join('');
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.3});
@@ -569,9 +604,9 @@ const GR=[['Ambienti',[['twice-shy','twice-shy-londra-sala-bancone','Twice Shy, 
  ['Reportage',[['kerku','kerku-chef-privato-sardegna-piatto-nel-campo','Kerku, Sardegna'],['twice-shy','twice-shy-londra-shaker-mani','Twice Shy, Londra'],['the-connaught','the-connaught-londra-ritratto-bartender','The Connaught, Londra']]],
  ['Food',[['kerku','kerku-chef-privato-sardegna-piatto-foglia-di-fico','Kerku, Sardegna'],['kerku','kerku-chef-privato-sardegna-tavola-dall-alto','Kerku, Sardegna'],['kerku','kerku-chef-privato-sardegna-uova-di-quaglia','Kerku, Sardegna']]],
  ['Drink & bar',[['the-connaught','the-connaught-londra-martini-buio','The Connaught, Londra'],['twice-shy','twice-shy-londra-versata-sull-oliva','Twice Shy, Londra'],['giulia-caffiero','giulia-caffiero-copenaghen-petali-che-cadono','Giulia Caffiero, Copenaghen'],['the-connaught','the-connaught-londra-goccia-martini','The Connaught, Londra']]]];
-$('#track').innerHTML=GR.map(([g,cs])=>`<div class="grp"><span><i></i>${g}</span><div>${cs.map(([d,f,t])=>`<a class="card" href="progetti/${d}/"><img class="im" src="img/${d}/${f}-640.webp" alt="${t}" loading="lazy" width="640" height="960"><span class="cp">${t}</span></a>`).join('')}</div></div>`).join('');
-const COL=['The Connaught','Twice Shy','Giulia Caffiero','Kerku'];
-$('#mqT').innerHTML=[...COL,...COL,...COL,...COL].map(n=>`<span>${n}</span><i></i>`).join('');
+$('#track').innerHTML=GR.map(([g,cs])=>`<div class="grp"><span><i></i>${g}</span><div>${cs.map(([d,f,t])=>`<a class="card" href="progetti/${d}/"><img class="im" src="img/${d}/${f}-640.webp" alt="${t}" loading="lazy" width="640" height="960"><span class="cp">${t}</span></a>`).join('')}</div></div>`).join('')+`<a class="endc" href="portfolio/"><i>→</i><b>Tutti i progetti</b><span>Ristoranti, hotel, cocktail bar</span></a>`;
+const COL=['The Connaught', 'Krug', 'Soho House Berlin', 'Fuoco Sacro', 'Twice Shy', 'Evening Standard', "Cecconi's Berlin", 'Belgravia Magazine', 'National Geographic Traveller', 'Más Amor', 'Le Dune Piscinas', 'Slurp', 'Reingold', 'The Jones Family', 'Giulia Caffiero', 'Cala Sinzias', 'Kerku'];
+$('#mqT').innerHTML=[...COL,...COL].map(n=>`<span>${n}</span><i></i>`).join('');
 /* form → Agenti Hub (Google Apps Script web app) */
 const WEBHOOK_URL='https://script.google.com/macros/s/AKfycbzWKw9UZm7YFVXZs8bzubAfaAsyGvEhjEZz4YRuSD_e-Brs6CVx4CKHjMFuJzCAsbMc/exec'; // web app Apps Script di Agenti Hub
 $('#form').addEventListener('submit',async e=>{
@@ -722,9 +757,13 @@ function frame(now){
 requestAnimationFrame(frame);
 
 const portS=$('#port'),track=$('#track');
-function portLoop(){requestAnimationFrame(portLoop);const r=portS.getBoundingClientRect();if(r.top>innerHeight||r.bottom<0)return;
-  const p=clamp(-r.top/(portS.offsetHeight-innerHeight));track.style.transform=`translateX(${-p*Math.max(0,track.scrollWidth-innerWidth)}px)`;}
+function portLoop(){requestAnimationFrame(portLoop);if(innerWidth<=760){track.style.transform='';return;}const r=portS.getBoundingClientRect();if(r.top>innerHeight||r.bottom<0)return;
+  const p=clamp(-r.top/(portS.offsetHeight-innerHeight));track.style.transform=`translateX(${-p*Math.max(0,track.scrollWidth-innerWidth+Math.max(innerWidth*.05,20))}px)`;}
 portLoop();
+/* clients list: short by default, open on request */
+{const l=document.getElementById('tbL'),b=document.querySelector('.tbb');if(l&&b){l.classList.add('cut');b.addEventListener('click',()=>{const o=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',o);l.classList.toggle('cut',!o);b.querySelector('span').textContent=o?'Mostra meno':'Scopri tutti i clienti';if(!o)document.getElementById('clienti').scrollIntoView({behavior:'smooth'});});}}
+/* header: solid once you scroll, hides while reading downwards, back on the way up */
+{const tb=document.getElementById('topbar');let ly=scrollY;const hf=()=>{const y=scrollY;tb.classList.toggle('sc',y>40);if(y>140&&y>ly+4)tb.classList.add('hide');else if(y<ly-4||y<=140)tb.classList.remove('hide');if(Math.abs(y-ly)>4)ly=y;};addEventListener('scroll',hf,{passive:true});hf();tb.addEventListener('focusin',()=>tb.classList.remove('hide'));}
 }
 </script>
 </body>
