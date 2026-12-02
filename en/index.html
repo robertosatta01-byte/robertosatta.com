@@ -179,6 +179,16 @@ input:focus,textarea:focus,select:focus{outline:none;border-bottom-color:var(--o
 footer{border-top:1px solid var(--line);padding:26px max(5vw,20px);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--dim);font-size:14px}
 @media(max-aspect-ratio:1/1){.cap{top:max(11vh,84px)}.cap h2{font-size:clamp(30px,8.4vw,44px)}.cap p.t{font-size:16px;max-width:30ch}.hero h1{font-size:clamp(44px,13vw,64px)}.hero p.t{font-size:16px}}
 @media(max-width:760px){.cg,form,.row{grid-template-columns:minmax(0,1fr)}.rail button{width:30px}.hint{bottom:90px}}
+/* mobile: more air around the text sections */
+@media(max-width:760px){
+.why{padding:72px 20px}
+.why .lead{font-size:18px}
+.faq{padding:0 20px 72px}
+.mq{padding:56px 0}
+.mqT span{font-size:clamp(36px,11vw,52px)}
+.ct{padding:72px 20px 56px}
+.ck{font-size:14px;padding:12px 14px;left:12px;right:12px;bottom:12px}
+}
 @media(prefers-reduced-motion:reduce){.sway,.drift,.steam,.swing,.mqT,.grain{animation:none}.w>span,.row{transition:none}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What kind of photos do you take for restaurants and hotels?", "acceptedAnswer": {"@type": "Answer", "text": "Not just dishes: spaces, chef and staff portraits, reportage during service, food and drinks. One single story of the venue."}}, {"@type": "Question", "name": "How long does a shoot take?", "acceptedAnswer": {"@type": "Answer", "text": "A session usually lasts two to three hours. For hotels or venues with several spaces, we plan more sessions."}}, {"@type": "Question", "name": "Do you only work in Sardinia?", "acceptedAnswer": {"@type": "Answer", "text": "I'm based in Cagliari, Sardinia, but I work all over Italy and abroad: recent projects include London and Copenhagen."}}, {"@type": "Question", "name": "Do you shoot in natural or artificial light?", "acceptedAnswer": {"@type": "Answer", "text": "Both. Natural light when the venue offers it, controlled light and dark tones when its identity calls for it."}}]}</script>
@@ -212,12 +222,12 @@ footer{border-top:1px solid var(--line);padding:26px max(5vw,20px);display:flex;
 </defs>
 
 <g id="back">
-  <rect x="-400" y="-200" width="2100" height="960" fill="url(#sky)"/>
+  <rect data-ext="1" x="-400" y="-1000" width="2100" height="810" fill="#c3d3d6"/><rect x="-400" y="-200" width="2100" height="960" fill="url(#sky)"/>
   <path d="M-100 566 Q120 520 300 548 Q420 528 560 566Z" fill="#a8b8b1"/>
   <rect x="-400" y="562" width="2100" height="80" fill="#8fa9ad"/>
   <rect x="-400" y="640" width="2100" height="104" fill="#efe8db"/>
   <rect x="-400" y="640" width="2100" height="6" fill="#ddd3c3"/>
-  <rect x="-400" y="744" width="2100" height="400" fill="#e3d8c6"/>
+  <rect x="-400" y="744" width="2100" height="900" fill="#e3d8c6"/>
 </g>
 <g id="far"><circle cx="420" cy="230" r="260" fill="url(#sun)"/><circle cx="420" cy="230" r="44" fill="#f8efd6"/></g>
 
@@ -242,10 +252,10 @@ footer{border-top:1px solid var(--line);padding:26px max(5vw,20px);display:flex;
 
   <!-- 1 · spaces: a dining room in morning light -->
   <g>
-    <rect x="1600" y="-200" width="1600" height="944" fill="#ebe2d3"/>
-    <rect x="1590" y="-200" width="34" height="944" fill="#e0d5c3"/>
+    <rect x="1600" y="-1000" width="1600" height="1744" fill="#ebe2d3"/>
+    <rect x="1590" y="-1000" width="34" height="1744" fill="#e0d5c3"/>
     <g id="arches"></g>
-    <rect x="1600" y="744" width="1600" height="400" fill="#cdb99b"/>
+    <rect x="1600" y="744" width="1600" height="900" fill="#cdb99b"/>
     <g stroke="#bfa98a" stroke-width="2"><line x1="1600" y1="790" x2="3200" y2="790"/><line x1="1600" y1="850" x2="3200" y2="850"/></g>
     <path d="M1860 744 L2010 744 L2140 900 L1960 900Z M2460 744 L2610 744 L2740 900 L2560 900Z" fill="#f2e8d6" opacity=".7"/>
     <g class="swing"><line x1="2300" y1="-200" x2="2300" y2="150" stroke="#6b5a48" stroke-width="2"/><path d="M2270 176 Q2300 140 2330 176Z" fill="#b08d57"/></g>
@@ -257,11 +267,11 @@ footer{border-top:1px solid var(--line);padding:26px max(5vw,20px);display:flex;
 
   <!-- 2 · portraits: the chef by the window -->
   <g>
-    <rect x="3200" y="-200" width="1600" height="944" fill="#d9cebc"/>
-    <rect x="3190" y="-200" width="30" height="944" fill="#cfc3b0"/>
+    <rect x="3200" y="-1000" width="1600" height="1744" fill="#d9cebc"/>
+    <rect x="3190" y="-1000" width="30" height="1744" fill="#cfc3b0"/>
     <path d="M3430 140 h260 v420 h-260Z" fill="url(#winG)"/><path d="M3430 140 h260 v420 h-260Z" fill="none" stroke="#efe8dc" stroke-width="10"/><line x1="3560" y1="140" x2="3560" y2="560" stroke="#efe8dc" stroke-width="6"/>
     <path d="M3690 160 L3980 230 L3980 640 L3690 560Z" fill="#efe7da" opacity=".55"/>
-    <rect x="3200" y="744" width="1600" height="400" fill="#b9a98f"/>
+    <rect x="3200" y="744" width="1600" height="900" fill="#b9a98f"/>
     <ellipse cx="4060" cy="748" rx="130" ry="10" fill="#3b3a2c" opacity=".12"/>
     <g id="chef">
       <path d="M3996 560 L4000 744 L4030 744 L4040 600 L4050 744 L4080 744 L4088 560Z" fill="#2b2622"/>
@@ -285,8 +295,8 @@ footer{border-top:1px solid var(--line);padding:26px max(5vw,20px);display:flex;
 
   <!-- 3 · reportage: the kitchen pass during service -->
   <g>
-    <rect x="4800" y="-200" width="1600" height="944" fill="#e2e1dc"/>
-    <rect x="4790" y="-200" width="30" height="944" fill="#d6d5cf"/>
+    <rect x="4800" y="-1000" width="1600" height="1744" fill="#e2e1dc"/>
+    <rect x="4790" y="-1000" width="30" height="1744" fill="#d6d5cf"/>
     <rect x="5000" y="210" width="1200" height="6" fill="#bcbdb8"/>
     <g fill="#8c8e8a"><circle cx="5080" cy="250" r="30"/><circle cx="5180" cy="245" r="24"/><rect x="5260" y="216" width="70" height="50" rx="6"/><circle cx="6080" cy="252" r="30"/></g>
     <g id="cookA"><path d="M5280 420 Q5320 395 5360 420 L5370 610 L5270 610Z" fill="#f3efe8"/><path d="M5330 410 L5370 610 L5340 610Z" fill="#ddd6ca"/><ellipse cx="5320" cy="370" rx="26" ry="32" fill="#b98c6c"/><path d="M5294 360 Q5296 330 5320 330 Q5346 330 5346 360 Q5334 346 5320 346 Q5306 346 5294 360Z" fill="#2b2622"/>
@@ -298,7 +308,7 @@ footer{border-top:1px solid var(--line);padding:26px max(5vw,20px);display:flex;
     <g id="tickets" fill="#f7f4ec"></g>
     <rect x="5140" y="600" width="1020" height="18" fill="#cfd2d0"/><rect x="5140" y="600" width="1020" height="2" fill="#eef0ef"/>
     <rect x="5140" y="618" width="1020" height="126" fill="#b9bdbb"/>
-    <rect x="4800" y="744" width="1600" height="400" fill="#c9c6bf"/>
+    <rect x="4800" y="744" width="1600" height="900" fill="#c9c6bf"/>
     <g transform="translate(5660 596)"><ellipse rx="70" ry="12" fill="#f5f2ec"/><ellipse rx="46" ry="7" fill="#ebe7df"/><g fill="#e7b3a3"><path d="M-24 -2 q10 -8 20 0 q-10 4 -20 0Z"/><path d="M0 -4 q10 -8 20 0 q-10 4 -20 0Z"/></g><g id="zestA" fill="none" stroke="#e2c255" stroke-width="2.5" stroke-linecap="round"><path d="M-16 -9 q4 -6 8 0"/><path d="M6 -11 q4 -6 8 0"/></g></g>
     <g transform="translate(6060 596)"><ellipse rx="70" ry="12" fill="#f5f2ec"/><ellipse rx="46" ry="7" fill="#ebe7df"/><circle cx="-6" cy="-6" r="10" fill="#c9a27a"/><circle cx="10" cy="-5" r="6" fill="#5d6e45"/></g>
     <rect x="5780" y="590" width="200" height="12" rx="3" fill="#a98257"/>
@@ -311,11 +321,11 @@ footer{border-top:1px solid var(--line);padding:26px max(5vw,20px);display:flex;
 
   <!-- 4 · food: the dish arrives at the table -->
   <g>
-    <rect x="6400" y="-200" width="1600" height="944" fill="#ebe3d5"/>
-    <rect x="6390" y="-200" width="30" height="944" fill="#e0d6c6"/>
+    <rect x="6400" y="-1000" width="1600" height="1744" fill="#ebe3d5"/>
+    <rect x="6390" y="-1000" width="30" height="1744" fill="#e0d6c6"/>
     <path d="M6560 60 L6860 60 L7020 600 L6720 600Z" fill="#f7f2e8" opacity=".85"/>
     <path d="M6702 60 L6726 60 L6886 600 L6862 600Z" fill="#ebe3d5"/>
-    <rect x="6400" y="744" width="1600" height="400" fill="#cdbfa8"/>
+    <rect x="6400" y="744" width="1600" height="900" fill="#cdbfa8"/>
     <rect x="6800" y="620" width="900" height="16" fill="#f6f3ed"/><rect x="6810" y="636" width="880" height="124" fill="#efeae1"/>
     <g stroke="#e3ddd2" stroke-width="2"><line x1="6900" y1="640" x2="6890" y2="760"/><line x1="7250" y1="640" x2="7250" y2="760"/><line x1="7600" y1="640" x2="7612" y2="760"/></g>
     <path d="M7060 620 L7140 620 L7280 632 L7180 632Z" fill="#3b3a2c" opacity=".07"/>
@@ -330,8 +340,8 @@ footer{border-top:1px solid var(--line);padding:26px max(5vw,20px);display:flex;
 
   <!-- 5 · drink: the bar at night (bar coordinates kept local) -->
   <g transform="translate(3200 0)">
-    <rect x="4800" y="-200" width="1600" height="1300" fill="#26211d"/>
-    <rect x="4790" y="-200" width="30" height="1300" fill="#1f1b18"/>
+    <rect x="4800" y="-1000" width="1600" height="2100" fill="#26211d"/>
+    <rect x="4790" y="-1000" width="30" height="2100" fill="#1f1b18"/>
     <rect x="5240" y="380" width="1100" height="5" fill="#7d6644"/>
     <g id="bottles"></g>
     <line x1="5600" y1="-200" x2="5600" y2="170" stroke="#7d6644" stroke-width="2"/>
@@ -339,7 +349,7 @@ footer{border-top:1px solid var(--line);padding:26px max(5vw,20px);display:flex;
     <path d="M5562 200 L5440 640 L5760 640 L5638 200Z" fill="url(#cone)"/>
     <ellipse cx="5600" cy="640" rx="220" ry="18" fill="url(#warm)"/>
     <rect x="4800" y="640" width="1600" height="24" fill="#3a332d"/><rect x="4800" y="640" width="1600" height="2" fill="#5c5146"/>
-    <rect x="4800" y="664" width="1600" height="440" fill="#1e1a17"/>
+    <rect x="4800" y="664" width="1600" height="940" fill="#1e1a17"/>
     <rect x="4800" y="880" width="1600" height="5" fill="#7d6644"/>
     <clipPath id="gclip"><path d="M5548 520 L5560 640 L5640 640 L5652 520Z"/></clipPath>
     <g clip-path="url(#gclip)">
@@ -356,10 +366,10 @@ footer{border-top:1px solid var(--line);padding:26px max(5vw,20px);display:flex;
 
   <!-- 6 · the shot: the studio (studio coordinates kept local) -->
   <g transform="translate(3200 0)">
-    <rect x="6400" y="-200" width="1700" height="1300" fill="#1b1917"/>
-    <rect x="6390" y="-200" width="30" height="1300" fill="#151311"/>
+    <rect x="6400" y="-1000" width="1700" height="2100" fill="#1b1917"/>
+    <rect x="6390" y="-1000" width="30" height="2100" fill="#151311"/>
     <path d="M6760 40 H7640 V600 Q7640 760 7480 760 H6920 Q6760 760 6760 600Z" fill="url(#studioL)"/>
-    <rect x="6400" y="760" width="1700" height="400" fill="#141210"/>
+    <rect x="6400" y="760" width="1700" height="900" fill="#141210"/>
     <line x1="6560" y1="430" x2="6560" y2="770" stroke="#0f0e0d" stroke-width="5"/>
     <ellipse id="sbGlow" cx="6640" cy="320" rx="320" ry="260" fill="url(#warm)" opacity=".35"/>
     <rect x="6466" y="200" width="190" height="230" rx="6" fill="#f3eee4"/><rect x="6466" y="200" width="190" height="230" rx="6" fill="none" stroke="#0f0e0d" stroke-width="8"/>
@@ -635,8 +645,10 @@ function frame(now){
   const s=Math.max(W/1600,H/900),ox=(W-1600*s)/2,oy=(H-900*s)/2;
 
   const L=lemonAt(Ps);
-  let cx=camAt(Ps,port);if(port)cx+=(L.x-cx)*.6;
-  const zk=ss(.9,.95,Ps);const z=1+zk*.3;const fy=lerp(port?300:450,590,zk);
+  /* phones: pull the camera back so each scene fits the narrow screen, and sit it under the text */
+  const zp=port?Math.min(1,(W/s)/760):1,zs=port?(H*.15)/s:0;
+  let cx=camAt(Ps,port);if(port)cx+=(L.x-cx)*.3;
+  const zk=ss(.9,.95,Ps);const z=(1+zk*.3)*zp;const fy=lerp(port?450-zs/z:450,590,zk);
   const camT=`translate(800 450) scale(${z}) translate(${-cx} ${-fy})`;
   cam.setAttribute('transform',camT);back.setAttribute('transform',camT);
   far.setAttribute('transform',`translate(${-(cx-800)*.3} 0)`);
