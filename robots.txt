@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://robertosatta.com/sitemap.xml
