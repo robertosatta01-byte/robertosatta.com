@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#0B0B0B">
+<title>Mise · voce</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='116' fill='%231A1A1A'/%3E%3Ccircle cx='256' cy='268' r='138' fill='none' stroke='%23EDEAE4' stroke-width='34'/%3E%3Ccircle cx='356' cy='150' r='40' fill='%23E8B04A'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0B0B0B;--side:#0E0E0E;--card:#141414;--card2:#0F0F0F;--line:#222;--line2:#1C1C1C;--text:#EDEAE4;--soft:#B9B5AE;--muted:#9A9792;--accent:#E8B04A;--accentbg:#2A2416;--ok:#8FD19E;--okbg:#16241A;--err:#F28B82;--errbg:#2A1616}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font-family:Poppins,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden}
+.sr{position:absolute;left:-9999px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--text);color:var(--bg);padding:12px 20px;border-radius:999px;font-weight:500;display:none;z-index:99}
+/* ---------- modalità voce: l'obiettivo di Mise ---------- */
+.voce{position:fixed;inset:0;z-index:90;background:#0B0B0B;display:none;flex-direction:column}
+.voce.on{display:flex}
+.voce canvas{position:absolute;inset:0;width:100%;height:100%;cursor:pointer}
+.voce .vh{position:relative;display:flex;justify-content:space-between;align-items:center;padding:22px 26px;pointer-events:none}
+.voce .vh b{font-size:19px;font-weight:600;letter-spacing:-.02em}.voce .vh b i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--accent);margin-left:2px;vertical-align:3px}
+.voce .vst{display:flex;align-items:center;gap:9px;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.voce .vst span{width:7px;height:7px;border-radius:50%;background:#3a3834}
+.voce .vst.vivo{color:var(--text)}.voce .vst.vivo span{background:var(--accent);box-shadow:0 0 0 4px rgba(232,176,74,.15)}
+.voce .vx{pointer-events:auto;width:44px;height:44px;border-radius:50%;border:1px solid #333;background:rgba(11,11,11,.6);color:var(--text);font-size:20px;cursor:pointer}
+.voce .vd{position:absolute;left:50%;transform:translateX(-50%);bottom:110px;width:min(760px,88vw);text-align:center;pointer-events:none}
+.voce .vtu{font-size:14px;color:var(--muted);min-height:1.4em;margin-bottom:10px}
+.voce .vlui{font-size:clamp(17px,2vw,23px);font-weight:300;line-height:1.45;min-height:1.5em}
+.voce .vf{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:8px;padding:22px;flex-wrap:wrap}
+.voce .vf button{background:rgba(11,11,11,.6);border:1px solid #2a2a2a;color:var(--soft);border-radius:999px;padding:9px 15px;font:inherit;font-size:12.5px;cursor:pointer}
+.voce .vf button:hover{color:var(--text);border-color:#555}
+.voce .vin{position:absolute;left:50%;transform:translateX(-50%);bottom:70px;width:min(560px,88vw);display:none}
+.voce .vin input{width:100%;background:#141414;border:1px solid #2a2a2a;border-radius:14px;color:var(--text);padding:13px 15px;font:inherit;font-size:15px;outline:none}
+.voce .vav{position:absolute;top:76px;left:50%;transform:translateX(-50%);width:min(620px,88vw);text-align:center;font-size:13px;color:#F2D9A6;background:var(--accentbg);border-radius:14px;padding:12px 14px;display:none}
+
+</style></head><body>
+<section class="voce" id="voce" aria-label="Parla con Mise">
+  <canvas id="vcv" aria-hidden="true"></canvas>
+  <div class="vh"><b>mise<i></i></b><div class="vst" id="vst"><span></span><em id="vstt" style="font-style:normal">Riposo</em></div><button class="vx" onclick="chiudiVoce()" aria-label="Chiudi">×</button></div>
+  <div class="vav" id="vav" role="status"></div>
+  <div class="vd"><div class="vtu" id="vtu"></div><div class="vlui" id="vlui"></div></div>
+  <div class="vin" id="vin"><label class="sr" for="vinp">Scrivi a Mise</label><input id="vinp" placeholder="Scrivi o detta qui e premi invio…" onkeydown="if(event.key==='Enter'&&this.value.trim()){vInvia(this.value.trim());this.value='';}"></div>
+  <div class="vf"><button onclick="vZitto()">Zitto</button><button onclick="vTastiera()">Scrivi</button><button onclick="vNuova()">Nuova conversazione</button></div>
+</section>
+<div class="toast" id="toast"></div>
+<script>
+/* Mise · voce — pagina privata: la chiave arriva nel # dal pulsante microfono dell'app, resta solo in questo browser */
+(function(){const q=new URLSearchParams(location.hash.slice(1));if(q.get('k')){try{localStorage.setItem('mise_k',q.get('k'));localStorage.setItem('mise_h',q.get('h')||'');}catch(e){}history.replaceState(null,'',location.pathname);}})();
+let K='',H='';try{K=localStorage.getItem('mise_k')||'';H=localStorage.getItem('mise_h')||'';}catch(e){}
+const S={d:{proprietario:!!K}};const C={rows:[],motore:true};
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function toast(t){const b=document.getElementById('toast');b.textContent=t;b.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>b.style.display='none',3200);}
+function aggiornaChat(){}
+/* stesso nome delle funzioni dell'app, ma passa dall'hub */
+function run(fn,...a){
+  const m={chatInvia:t=>({azione:'chat_invia',testo:t}),getChatStato:()=>({azione:'chat_stato'}),vocePronuncia:t=>({azione:'voce',testo:t})}[fn];
+  if(!m||!K||!H)return Promise.reject(new Error('Apri la voce dal microfono della chat di Mise.'));
+  return fetch(H,{method:'POST',body:JSON.stringify(Object.assign({k:K},m(...a)))}).then(r=>r.json()).then(j=>{
+    if(!j.ok)throw new Error(j.errore||'errore');
+    if(fn==='chatInvia')return j.righe;if(fn==='vocePronuncia')return j.b64||'';C.motore=!!j.motore;return j;});
+}
+/* ============================================================
+   MODALITÀ VOCE — l'obiettivo di Mise dentro l'app
+   tocchi il microfono, parli; lei aspetta che tu finisca, risponde a voce,
+   poi resta in ascolto: rispondi senza toccare niente. Tocca l'obiettivo per fermarla.
+   ============================================================ */
+const VS={riposo:{a:.16,l:.38,i:.12,v:.25},ascolta:{a:.78,l:.95,i:.35,v:.35},pensa:{a:.46,l:.75,i:1,v:1.4},parla:{a:.42,l:.8,i:.4,v:.5}};
+const VT={riposo:'Riposo',ascolta:'Ti ascolto',pensa:'Ci lavoro',parla:'Parlo'};
+const V={on:false,fase:'riposo',P:{a:.1,l:.3,i:.1,v:.2},rec:null,buf:'',testo:'',timer:null,poll:null,base:0,detto:0,coda:[],suona:false,gettone:0,audio:null,livello:0,nodi:null,impulsi:[],t0:0,micOk:true};
+const APERTE_=new Set(['e','ma','però','quindi','poi','cioè','che','perché','se','o','oppure','anche','di','a','da','in','con','su','per','tra','il','lo','la','i','gli','le','un','una','del','della','al','alla','nel','nella','come','quando','dove','tipo','allora','magari','non','mi','ti','ci','questo','questa']);
+const vParole=t=>(String(t).toLowerCase().match(/[a-zàèéìòóù0-9']+/g)||[]);
+function vFase(f){V.fase=f;document.getElementById('vstt').textContent=VT[f];document.getElementById('vst').classList.toggle('vivo',f!=='riposo');}
+function vAvviso(t){const a=document.getElementById('vav');a.textContent=t||'';a.style.display=t?'block':'none';}
+
+/* --- disegno: diaframma che si apre su una rete di nodi --- */
+function vNodi(){const n=[];for(let k=0;k<70;k++){const r=Math.sqrt(Math.random())*.95,t=Math.random()*Math.PI*2;n.push({x:Math.cos(t)*r,y:Math.sin(t)*r*.86,f:Math.random()*6});}
+  const e=[];n.forEach((a,i)=>n.forEach((b,j)=>{if(j>i&&Math.hypot(a.x-b.x,a.y-b.y)<.32)e.push([i,j]);}));V.nodi={n,e};}
+function vDisegna(now){
+  if(!V.on)return;requestAnimationFrame(vDisegna);
+  const cv=document.getElementById('vcv'),dpr=Math.min(devicePixelRatio||1,2);
+  if(cv.width!==innerWidth*dpr){cv.width=innerWidth*dpr;cv.height=innerHeight*dpr;}
+  const c=cv.getContext('2d'),W=cv.width,H=cv.height,t=now/1000,dt=Math.min(.05,(now-(V.t0||now))/1000);V.t0=now;
+  const T=Object.assign({},VS[V.fase]);if(V.fase==='ascolta')T.a=Math.min(1,T.a+V.livello*.4);if(V.fase==='parla')T.a=Math.min(1,T.a+V.livello*.6);
+  for(const k in V.P)V.P[k]+=(T[k]-V.P[k])*Math.min(1,dt*(k==='a'?8:3));
+  const P=V.P,cx=W/2,cy=H*.44,R=Math.min(W,H)*.27;
+  c.clearRect(0,0,W,H);
+  const g=c.createRadialGradient(cx,cy,0,cx,cy,R*1.6);g.addColorStop(0,'rgba(232,176,74,'+(.10*P.l)+')');g.addColorStop(1,'rgba(232,176,74,0)');c.fillStyle=g;c.fillRect(0,0,W,H);
+  /* rete interna */
+  if(!V.nodi)vNodi();const N=V.nodi,s=R*.78;
+  c.lineWidth=1*dpr;c.strokeStyle='rgba(237,234,228,'+(.08+.18*P.l)+')';c.beginPath();
+  N.e.forEach(([a,b])=>{const A=N.n[a],B=N.n[b];c.moveTo(cx+A.x*s,cy+A.y*s);c.lineTo(cx+B.x*s,cy+B.y*s);});c.stroke();
+  N.n.forEach(p=>{const z=.55+.45*Math.sin(t*1.3+p.f);c.fillStyle='rgba(237,234,228,'+(.25+.6*P.l*z)+')';c.beginPath();c.arc(cx+p.x*s,cy+p.y*s,(1.3+z)*dpr,0,7);c.fill();});
+  if(Math.random()<P.i*.6&&V.impulsi.length<40){const e=N.e[Math.floor(Math.random()*N.e.length)];V.impulsi.push({e,p:0});}
+  c.fillStyle='#E8B04A';V.impulsi=V.impulsi.filter(q=>{q.p+=dt*P.v*1.6;if(q.p>1)return false;const A=N.n[q.e[0]],B=N.n[q.e[1]];c.beginPath();c.arc(cx+(A.x+(B.x-A.x)*q.p)*s,cy+(A.y+(B.y-A.y)*q.p)*s,2.2*dpr,0,7);c.fill();return true;});
+  /* lamelle del diaframma */
+  const L=9,ap=R*(.14+.82*P.a),rot=t*.03+P.a*.6;
+  c.save();c.beginPath();c.arc(cx,cy,R*1.06,0,7);
+  for(let k=0;k<=L;k++){const a=rot+k*2*Math.PI/L,x=cx+Math.cos(a)*ap,y=cy+Math.sin(a)*ap;k?c.lineTo(x,y):c.moveTo(x,y);}
+  c.fillStyle='#101010';c.fill('evenodd');
+  c.beginPath();c.arc(cx,cy,R*1.06,0,7);c.clip();
+  c.strokeStyle='rgba(237,234,228,.10)';c.lineWidth=1*dpr;
+  for(let k=0;k<L;k++){const a=rot+k*2*Math.PI/L,x=cx+Math.cos(a)*ap,y=cy+Math.sin(a)*ap,b=a+Math.PI/2*.92;c.beginPath();c.moveTo(x,y);c.lineTo(x+Math.cos(b)*R*1.2,y+Math.sin(b)*R*1.2);c.stroke();}
+  c.restore();
+  c.strokeStyle='rgba(237,234,228,'+(.25+.25*P.l)+')';c.lineWidth=2*dpr;c.beginPath();c.arc(cx,cy,R*1.06,0,7);c.stroke();
+  c.strokeStyle='rgba(237,234,228,.08)';c.lineWidth=1*dpr;c.beginPath();c.arc(cx,cy,R*1.22,0,7);c.stroke();
+  c.fillStyle='#E8B04A';c.beginPath();c.arc(cx+Math.cos(-.9)*R*1.22,cy+Math.sin(-.9)*R*1.22,5*dpr*(1+.4*P.l),0,7);c.fill();
+  if(!V.suona&&V.fase!=='ascolta')V.livello*=.9;
+}
+
+/* --- ascolto --- */
+function vAscolta(){
+  const SRc=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SRc){V.micOk=false;vAvviso('Questo browser non riconosce la voce: usa Chrome, oppure tocca “Scrivi” e detta con il microfono della tastiera.');vTastiera();return;}
+  if(V.rec)return;
+  const r=new SRc();V.rec=r;r.lang='it-IT';r.continuous=true;r.interimResults=true;
+  r.onresult=e=>{
+    let interim='';
+    for(let i=e.resultIndex;i<e.results.length;i++){const x=e.results[i];if(x.isFinal)V.buf=(V.buf+' '+x[0].transcript).trim();else interim+=' '+x[0].transcript;}
+    const txt=(V.buf+' '+interim).trim();if(!txt)return;
+    if(V.fase==='parla'){if(vParole(txt).length<2)return;vZitto();}
+    if(V.fase!=='ascolta')vFase('ascolta');
+    V.testo=txt;V.livello=.5;document.getElementById('vtu').textContent=txt;vTimer();
+  };
+  r.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed'){V.micOk=false;V.rec=null;vAvviso('Google non lascia usare il microfono dentro la web app. Tocca “Scrivi” e usa la dettatura: sul Mac premi due volte il tasto Fn (o il tasto microfono), sul telefono il microfono della tastiera. Mise ti risponde comunque a voce.');vTastiera();}};
+  r.onend=()=>{if(V.rec===r){V.rec=null;if(V.on&&V.micOk&&V.fase!=='pensa')setTimeout(vAscolta,250);}};
+  try{r.start();}catch(e){V.rec=null;}
+}
+function vFermaAscolto(){if(V.rec){const r=V.rec;V.rec=null;r.onend=null;try{r.abort();}catch(e){}}}
+function vTimer(){
+  clearTimeout(V.timer);const t=V.testo.trim();
+  if(!t){V.timer=setTimeout(()=>{if(V.fase==='ascolta'&&!V.testo)vFase('riposo');},20000);return;}
+  const ultima=vParole(t).pop()||'';
+  V.timer=setTimeout(()=>{if(V.fase==='ascolta'&&V.testo.trim())vInvia(V.testo.trim());},(APERTE_.has(ultima)?3000:1600));
+}
+
+/* --- invio e risposta (la stessa chat di Mise) --- */
+function vInvia(t){
+  clearTimeout(V.timer);V.buf='';V.testo='';vFermaAscolto();
+  const s=t.toLowerCase().replace(/[.,!?]/g,'').trim();
+  if(/^(zitto|basta|stop|grazie è tutto|è tutto|ok grazie)$/.test(s)){vFase('riposo');document.getElementById('vtu').textContent='';vAscolta();return;}
+  document.getElementById('vtu').textContent=t;document.getElementById('vlui').textContent='';
+  vFase('pensa');V.detto=0;V.coda=[];V.gettone++;
+  run('chatInvia',t).then(righe=>{V.base=(righe||[]).length;vSegui(Date.now());}).catch(e=>{vFase('riposo');vAvviso(e.message||String(e));});
+}
+function vSegui(da){
+  clearTimeout(V.poll);
+  run('getChatStato').then(r=>{
+    C.rows=r.righe||[];C.motore=!!r.motore;
+    const nuove=(r.righe||[]).slice(V.base).filter(x=>x.ruolo!=='roberto');
+    const ultima=nuove.length?String(nuove[nuove.length-1].testo||''):'';
+    const inCorso=/ …$/.test(ultima)||(r.inAttesa>0);
+    const testo=ultima.replace(/ …$/,'');
+    if(testo){document.getElementById('vlui').textContent=testo.length>320?'…'+testo.slice(-320):testo;vParlaNuovo(testo,!inCorso);}
+    if(!inCorso&&testo){return;}
+    if(!r.motore&&Date.now()-da>8000&&!testo){vFase('riposo');document.getElementById('vlui').textContent='Il Mac è spento: ti rispondo al prossimo controllo, lo trovi nella chat.';vAscolta();return;}
+    V.poll=setTimeout(()=>vSegui(da),800);
+  }).catch(()=>{V.poll=setTimeout(()=>vSegui(da),1500);});
+}
+/* legge solo le frasi complete nuove; alla fine anche l'ultimo pezzo */
+function vParlaNuovo(testo,finito){
+  let resto=testo.slice(V.detto);
+  const re=/^([\s\S]*?[.!?…:;])(\s+|$)/;let m;
+  while((m=resto.match(re))&&(m[2]||finito)){vAccoda(m[1]);V.detto+=m[0].length;resto=resto.slice(m[0].length);}
+  if(finito&&resto.trim()){vAccoda(resto);V.detto=testo.length;}
+  if(finito)V.coda.push(null);
+  vProssima();
+}
+function vAccoda(f){f=String(f).replace(/[*_#`>|]/g,'').trim();if(!f)return;V.coda.push({f,p:vAudio(f)});}
+function vAudio(f){return run('vocePronuncia',f).catch(()=>'');}
+function vProssima(){
+  if(V.suona||!V.coda.length)return;
+  const x=V.coda.shift();
+  if(x===null){V.livello=0;vFase('ascolta');V.testo='';vTimer();vAscolta();return;}
+  V.suona=true;vFase('parla');const mio=V.gettone;
+  x.p.then(b64=>{
+    if(mio!==V.gettone){V.suona=false;return;}
+    const fine=()=>{V.suona=false;if(mio===V.gettone)vProssima();};
+    if(b64){V.audio=new Audio('data:audio/mpeg;base64,'+b64);const lv=setInterval(()=>{V.livello=.25+Math.random()*.35;},120);V.audio.onended=V.audio.onerror=()=>{clearInterval(lv);fine();};V.audio.play().catch(()=>{clearInterval(lv);vBrowser(x.f,fine);});}
+    else vBrowser(x.f,fine);
+  });
+}
+function vBrowser(f,fine){
+  if(!window.speechSynthesis){fine();return;}
+  const u=new SpeechSynthesisUtterance(f);u.lang='it-IT';const v=speechSynthesis.getVoices().filter(z=>/^it/i.test(z.lang));
+  const pref=v.find(z=>/premium|enhanced|migliorata|google/i.test(z.name))||v[0];if(pref)u.voice=pref;
+  const lv=setInterval(()=>{V.livello=.2+Math.random()*.3;},120);u.onend=u.onerror=()=>{clearInterval(lv);fine();};speechSynthesis.speak(u);
+}
+function vZitto(){V.gettone++;V.coda=[];V.suona=false;try{V.audio&&V.audio.pause();}catch(e){}try{speechSynthesis.cancel();}catch(e){}V.livello=0;if(V.fase==='parla'){vFase('ascolta');V.testo='';vTimer();}}
+function vTastiera(){const b=document.getElementById('vin');b.style.display='block';document.getElementById('vinp').focus();}
+function vNuova(){vZitto();vInvia('Nuova conversazione: dimentica il discorso di prima.');}
+function apriVoce(){
+  if(!S.d||!S.d.proprietario){toast('La voce funziona dal tuo link personale');return;}
+  const el=document.getElementById('voce');el.classList.add('on');V.on=true;V.micOk=true;vAvviso('');
+  document.getElementById('vtu').textContent='';document.getElementById('vlui').textContent=C.motore?'Dimmi pure.':'Il Mac è spento: posso solo prendere nota per il prossimo controllo.';
+  vFase('ascolta');requestAnimationFrame(vDisegna);vAscolta();vTimer();
+  document.getElementById('vcv').onclick=()=>{if(V.fase==='parla')vZitto();else if(V.fase==='riposo'){vFase('ascolta');vAscolta();vTimer();}};
+}
+function chiudiVoce(){V.on=false;vZitto();vFermaAscolto();clearTimeout(V.timer);clearTimeout(V.poll);document.getElementById('voce').classList.remove('on');document.getElementById('vin').style.display='none';if(document.getElementById('chat').classList.contains('on'))aggiornaChat();}
+
+function chiudiVoce(){V.on=false;vZitto();vFermaAscolto();clearTimeout(V.timer);clearTimeout(V.poll);window.close();setTimeout(()=>{document.getElementById('vlui').textContent='Puoi chiudere questa finestra.';},200);}
+run('getChatStato').then(r=>{C.motore=!!r.motore;}).catch(()=>{}).finally(()=>{
+  if(!K){document.getElementById('voce').classList.add('on');vAvviso('Apri questa pagina dal microfono nella chat di Mise.');return;}
+  apriVoce();
+});
+</script>
+</body></html>
